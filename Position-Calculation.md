@@ -32,6 +32,6 @@ The position information is stored in a 3x3 matrix:
   </tr>
 </table>
 
-## Axes naming conventions
+The table above shows the initial values the kite assumes when it is switched on. Going forward, the kite will constantly update this table based on gyroscope and acceleration measurements (see MPU6050 in [Sensors](https://github.com/KitesForFuture/kite/wiki/Sensors)). While a detailed calculation description can be found below, it is important to note that the kite primarily measures *movements* out of which it calculates a *deviation* which then is applied to the current state (table). This means the respective latest state can be understood as the result of a sequence of updates to the initial state. Hence it is crutial that during startup (when switched on), the physical kite position is aligned with the kite's assumption about it's physical position:
 
-
+The picture shows how the table maps to the physcal kite position.
