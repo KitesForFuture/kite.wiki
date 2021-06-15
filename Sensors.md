@@ -1,5 +1,5 @@
 # MPU6050
-The MPU6050 combines a gyroscope and an accelerometer. Current angular velocity and acceleration values can be read via I2C at any given time.
+The MPU6050 combines a gyroscope and an accelerometer. Current angular velocity and acceleration values can be read via I2C at any given time. [Here's our MPU6050 wrapper class](https://github.com/KitesForFuture/kite/blob/master/main/i2c/Mpu6050.h).
 
 [[images/mpu6050.png]]
 
@@ -13,7 +13,7 @@ Each of the six values is represented by two bytes that can be read via I2C. Two
 * For the gyroscope: +-250, +-500, +-1000, +-2000 degrees/sec
 * For the accelerometer: +-2, +-4, +-8, +-16 g (= 9.81 m/s2)
 
-In our  MPU6050 wrapper, we compute a factor for gyroscope and accelerometer (one for each) to ease conversion from read-out values to actual measurement results. For the accelerometer, we convert to m/s2.
+In our MPU6050 wrapper, we compute a factor for gyroscope and accelerometer (one for each) to ease conversion from read-out values to actual measurement results. For the accelerometer, we convert to m/s2.
 
 ## Digital Low Pass Filter
 In general, depending on the area of use, the MPU6050 may be exposed to certain vibrations, e.g. when mounted on a motor, etc. A DLPF can be used to filter out those frequencies to ensure measurements remain uneffected. The strength of the DLPF intervention and the measurement delay it causes can be balanced in consideration of the given use case:
@@ -31,7 +31,7 @@ As with calibrtion, this is applied on every measurement before returning it.
 
 # BMP280
 The Bosch BMP280 is a pressure (and temperature) sensor. In our setup, we do not actively measure temperature. However, the [Bosch API](https://github.com/BoschSensortec/BMP280_driver) that is integrated in our codebase internally requires the temperature in order to compute the pressure from the sensor readings.
-We use pressure to infer the current height of the kite.
+We use pressure to infer the current height of the kite. Here's our BMP280 wrapper class](https://github.com/KitesForFuture/kite/blob/master/main/i2c/Bmp280.h).
 
 ## Units
 Measurements are three bytes long and provided in Pascal (not hPa).
@@ -56,7 +56,7 @@ There are some important considerations when communication with the I2C devices 
 * The CAR24C256 has a adress length of 2 bytes while the other two have 1 byte adress length.
 * When reading measurements from BMP280 and MPU6050 it is important to use sequentail reads instead of reading the bytes individually to not mix bytes from two readings.
 
-The Wrapper classes of MPU6050, BMP280 and CAT24C256 all inherit from the same I2cDevice class. The I2cDevices class is our wrapper for the [Espressif I2C Driver](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/i2c.html). As such, it automatically manages the two I2C controllers offered by the ESP32.
+The Wrapper classes of MPU6050, BMP280 and CAT24C256 all inherit from the same [I2cDevice class](https://github.com/KitesForFuture/kite/blob/master/main/i2c/I2cDevice.h). The I2cDevices class is our wrapper for the [Espressif I2C Driver](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/i2c.html). As such, it automatically manages the two I2C controllers offered by the ESP32.
 Upon initialization, the I2cDevice class consumes an I2cConfig struct with the following information:
 * Bus (SDA/SCL) to which the devices is connected
 * Chip address of the device
