@@ -1,5 +1,5 @@
 # Idea
-The foundation for all further steering decisions is the kite's knowledge about it's own orientation in the real word. Specifically, it needs to know how it's roll-, pitch- and yaw-axis are oriented relative to the real worlds gravity and surface. This knowledge is modeled in the [Position](https://github.com/KitesForFuture/kite/blob/master/main/control/Position.h) class. Our axis naming follows the convention for airplanes:
+The foundation for all further steering decisions is the kite's knowledge about it's own orientation in the real word. Specifically, it needs to know how it's roll-, pitch- and yaw-axis are oriented relative to the real worlds gravity and surface. This knowledge and all calculations on this page are modeled in the [Position](https://github.com/KitesForFuture/kite/blob/master/main/control/Position.h) class. Our axis naming follows the convention for airplanes:
 
 [[images/axes.png]]
 
