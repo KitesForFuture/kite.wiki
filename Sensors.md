@@ -18,7 +18,7 @@ In our  MPU6050 wrapper, we compute a factor for gyroscope and accelerometer (on
 ## Digital Low Pass Filter
 In general, depending on the area of use, the MPU6050 may be exposed to certain vibrations, e.g. when mounted on a motor, etc. A DLPF can be used to filter out those frequencies to ensure measurements remain uneffected. The strength of the DLPF intervention and the measurement delay it causes can be balanced in consideration of the given use case:
 
-[[images/mpu6050_dlpf.png]]
+[[images/mpu6050_dlpf.jpg]]
 
 ## Calibration
 Each individual chip has a slight error on all 6 measurements. These errors are constant offsets than can be identified by averaging values over a longer period of time. These calibration values are stored on an EEPROM (flash storage) on the same board as the MPU6050. Our MPU6050 wrapper take calibration data as an initialization parameter and applies them on every measurement before returning it.
