@@ -26,7 +26,7 @@ Each individual chip has a slight error on all 6 measurements. These errors are 
 [[images/mpu6050_error.png]]
 
 ## Axis mapping
-The MPU6050 is mounted on a circuit board which is mounted on the kite. The mounting position of the circuit board on the kite varies among kite generations. Our MPU6050 consumes 3 mapping functions (one per axis) on initialization. Each of these mapping functions consumes the three MPU6050 measurements (either gyroscope or acceleration, the procedure is equal) to compute the kite's x, y or z axis.
+The MPU6050 is mounted on a circuit board which is mounted on the kite. The mounting position of the circuit board on the kite varies among kite generations. Our MPU6050 wrapper consumes 3 mapping functions (one per axis) on initialization. Each of these mapping functions consumes the three MPU6050 measurements (either gyroscope or acceleration, the procedure is equal) to compute the kite's x, y or z axis.
 As with calibrtion, this is applied on every measurement before returning it.
 
 # BMP280
