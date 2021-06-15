@@ -31,7 +31,7 @@ As with calibrtion, this is applied on every measurement before returning it.
 
 # BMP280
 The Bosch BMP280 is a pressure (and temperature) sensor. In our setup, we do not actively measure temperature. However, the [Bosch API](https://github.com/BoschSensortec/BMP280_driver) that is integrated in our codebase internally requires the temperature in order to compute the pressure from the sensor readings.
-We use pressure to infer the current height of the kite. Here's our BMP280 wrapper class](https://github.com/KitesForFuture/kite/blob/master/main/i2c/Bmp280.h).
+We use pressure to infer the current height of the kite. [Here's our BMP280 wrapper class](https://github.com/KitesForFuture/kite/blob/master/main/i2c/Bmp280.h).
 
 ## Units
 Measurements are three bytes long and provided in Pascal (not hPa).
