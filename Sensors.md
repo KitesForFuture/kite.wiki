@@ -42,6 +42,7 @@ The following aspects can be configured:
 * Standby duration / measurement frequency
 * Oversampling of temperature and pressure measurements
 * IIR filter (see next section)
+
 The sensor features several modes. This project uses the normal mode in which the sensor constantly performs measurements and keeps the results availble for reading through I2C (similar to MPU6050). The standby duration between two measurements is configurable between 0.5ms and 4s.
 It is possible to configure oversampling (and this project does so) to enhance precision at the cost of a higher energy consumption. Oversamping can be configured for temperature and pressure individually.
 
