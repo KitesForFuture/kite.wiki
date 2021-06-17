@@ -65,6 +65,8 @@ Given the angles we wish each axis to rotate with, we can compute a [rotation ma
 # Rotate towards gravitation
 The approach is to assume that the latest measured acceleration *equals* the gravitation. Based on that assumption, we compute an axis and an angle that represent the rotation that would be required to align model and reality. As we know that the measured acceleration *does not equal* the gravitation and that we have to take an arithmetic average over many values, the computed angle is weighted with a factor < 0. As the update is performed iteratively multiple times per second, every time the rotation towards gravitation is executed, the model is adjusted a tiny bit. It is adjusted towards the direction of actual acceleration and not the gravitation, but the errors caused will average out as long as the weight is small enough. However, if the weight is chosen too small, the correction effect is not strong enough to oppose the divergency caused by step 1.
 
+Note that we do not want to align any of the kite's axes but the *model* with gravitation.
+
 ## Transform acceleration
 The acceleration vector was measured by a sensor which is mounted on the kite. In order to make it comparable to the model's absolute gravity vector (1, 0, 0) we transform it into the model coordinate system by multiplying with the transposed rotation matrix.
 
@@ -76,11 +78,6 @@ We first normalize the transformed accelaration vector. The model's absolute gra
 
 ## Rotation matrix & apply
 Axis and angle are then converted to an [infinitesimal rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix#Infinitesimal_rotations) (as in step 1) which is applied to the position matrix.
-**WHY transpose_right_multiply?**
-
-
-NOTE that it is NOT the kite axis that should be aligned with G but the Model in general!
-
 
 # Normalization
 Why is this necessary in the first place? Why is re-orthogonalization necessary? Why exactly do vector lengths change?
